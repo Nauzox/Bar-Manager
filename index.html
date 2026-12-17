@@ -7,21 +7,25 @@
 <title>BAR MANAGER</title>
 <style>
 :root{--bg:#190e1b;--panel:#281a2c;--panel2:#332238;--pink:#ef83b7;--gold:#f2cc75;--gold2:#d99b3e;--muted:#c5b2c7;--line:#59445d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 15px;font-weight:700}.gold{background:linear-gradient(135deg,#f7df9b,#d99b3e);color:#29192a}.outline{background:transparent;color:#f4d27b;border:1px solid var(--line)}.danger{background:#633044;color:#fff}.success{background:#28543d;color:#fff}.wrap{max-width:980px;margin:auto;padding:18px}.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand h1{margin:0;color:var(--gold);letter-spacing:1px}.muted{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.tabs,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{background:var(--panel2);color:#f5d9eb;border:1px solid var(--line)}.tab.active{background:linear-gradient(135deg,#f7df9b,#d99b3e);color:#29192a}.field{display:grid;gap:6px;margin:10px 0}.field label{color:var(--pink);font-weight:650}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#170e19;color:#fff}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{color:var(--gold);font-size:20px;font-weight:800}.product{background:#211625;border:1px solid var(--line);border-radius:13px;padding:12px}.product h3{margin:0 0 3px}.qty{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.qty button{padding:7px 13px}.hidden{display:none!important}.notice{padding:10px;border-radius:10px;background:#28402f;color:#b9f1c8;margin:10px 0}.err{background:#512b36;color:#ffd2dc}.listitem{padding:11px 0;border-bottom:1px solid var(--line)}h2{color:var(--pink);font-size:19px;margin:8px 0 12px}.small{font-size:12px;color:var(--muted)}@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 15px;font-weight:700}.gold{background:linear-gradient(135deg,#f7df9b,#d99b3e);color:#29192a}.outline{background:transparent;color:#f4d27b;border:1px solid var(--line)}.danger{background:#633044;color:#fff}.success{background:#28543d;color:#fff}.wrap{max-width:980px;margin:auto;padding:18px}.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand h1{margin:0;color:var(--gold);letter-spacing:1px}.muted{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.tabs,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tab{background:var(--panel2);color:#f5d9eb;border:1px solid var(--line)}.tab.active{background:linear-gradient(135deg,#f7df9b,#d99b3e);color:#29192a}.field{display:grid;gap:6px;margin:10px 0}.field label{color:var(--pink);font-weight:650}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#170e19;color:#fff}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{color:var(--gold);font-size:20px;font-weight:800}.product{background:#211625;border:1px solid var(--line);border-radius:13px;padding:12px}.product h3{margin:0 0 3px}.qty{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.qty button{padding:7px 13px}.hidden{display:none!important}.notice{padding:10px;border-radius:10px;background:#28402f;color:#b9f1c8;margin:10px 0}.err{background:#512b36;color:#ffd2dc}.listitem{padding:11px 0;border-bottom:1px solid var(--line)}h2{color:var(--pink);font-size:19px;margin:8px 0 12px}.small{font-size:12px;color:var(--muted)}.divider{height:1px;background:var(--line);margin:18px 0}@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body><main class="wrap">
 <header class="brand"><div><h1>BAR MANAGER</h1><div class="muted">Gestion du bar · prune & doré</div></div><div id="who" class="muted"></div></header>
-<section id="setup" class="panel">
-<h2>Configuration de la connexion</h2><p class="muted">Renseigne l'URL et la clé publique (anon) de ton projet Supabase. Ces informations sont disponibles dans Project Settings → API.</p>
-<div class="field"><label>URL Supabase</label><input id="sburl" placeholder="https://xxxx.supabase.co"></div>
-<div class="field"><label>Clé publique anon</label><input id="sbkey" placeholder="Clé publique anon"></div>
-<button class="gold" id="savecfg">Enregistrer la configuration</button>
-</section>
-<section id="auth" class="panel hidden">
-<h2>Connexion</h2><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label>Mot de passe</label><input id="password" type="password" autocomplete="current-password"></div>
-<button class="gold" id="login">Se connecter</button> <button class="outline" id="showreg">Créer un compte barman</button>
-<div id="regbox" class="hidden"><h2>Demande de compte</h2><div class="field"><label>Nom et prénom</label><input id="fullname"></div><div class="field"><label>Email</label><input id="regemail" type="email"></div><div class="field"><label>Mot de passe</label><input id="regpass" type="password" minlength="8"></div><button class="gold" id="register">Envoyer la demande</button></div><div id="authmsg"></div>
+<section id="setup" class="panel hidden"></section>
+<section id="auth" class="panel">
+<h2>Connexion barman</h2>
+<p class="muted">Saisis ton nom, ton prénom et ton matricule.</p>
+<div class="field"><label>Nom</label><input id="barmanlast" autocomplete="family-name"></div>
+<div class="field"><label>Prénom</label><input id="barmanfirst" autocomplete="given-name"></div>
+<div class="field"><label>Matricule</label><input id="barmanmat" inputmode="numeric" autocomplete="off"></div>
+<button class="gold" id="barmanlogin">Se connecter</button>
+<div class="divider"></div>
+<h2>Accès administrateur</h2>
+<div class="field"><label>Email</label><input id="email" type="email" autocomplete="username"></div>
+<div class="field"><label>Mot de passe</label><input id="password" type="password" autocomplete="current-password"></div>
+<button class="outline" id="login">Connexion administrateur</button>
+<div id="authmsg"></div>
 </section>
 <section id="app" class="hidden">
 <div class="panel row"><div><b id="userlabel"></b><div class="muted" id="rolelabel"></div></div><button class="outline" id="logout">Déconnexion</button></div>
@@ -35,25 +39,51 @@
 </main>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://kpxytgypxsrwwwuyqsjn.supabase.co';
+const SUPABASE_KEY='sb_publishable_06lELoCX5Huqk_EfT9jj2A_XMVht8Jl';
 let sb, user, profile, products=[], cart={}, sales=[], slate=0, compact=false, adminView='dashboard';
 const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString('fr-FR')+' $';
 function msg(t,err=false){$('globalmsg').innerHTML=`<div class="panel ${err?'err':'notice'}">${t}</div>`}
-function config(){return {url:localStorage.getItem('bm_url'),key:localStorage.getItem('bm_key')}}
+function config(){return {url:SUPABASE_URL,key:SUPABASE_KEY}}
 function show(id,on=true){$(id).classList.toggle('hidden',!on)}
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function boot(){
- const c=config(); if(!c.url||!c.key){show('setup');return}
- sb=createClient(c.url,c.key); show('setup',false); show('auth');
- const {data:{session}}=await sb.auth.getSession(); if(session) await enter(session.user);
- sb.auth.onAuthStateChange((_e,s)=>{if(s?.user) setTimeout(()=>enter(s.user),0);else{user=null;show('app',false);show('auth')}});
+ const c=config(); sb=createClient(c.url,c.key);
+ show('setup',false); show('auth');
+ const {data:{session}}=await sb.auth.getSession();
+ if(session?.user && !session.user.is_anonymous) await enter(session.user);
+ sb.auth.onAuthStateChange((_e,s)=>{
+   if(s?.user && !s.user.is_anonymous) setTimeout(()=>enter(s.user),0);
+   else if(!s){user=null;profile=null;show('app',false);show('auth')}
+ });
 }
-$('savecfg').onclick=()=>{localStorage.setItem('bm_url',$('sburl').value.trim());localStorage.setItem('bm_key',$('sbkey').value.trim());location.reload()};
-$('showreg').onclick=()=>show('regbox');
-$('login').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('authmsg').textContent=error?.message||''};
-$('register').onclick=async()=>{const {data,error}=await sb.auth.signUp({email:$('regemail').value,password:$('regpass').value,options:{data:{full_name:$('fullname').value}}});$('authmsg').textContent=error?.message||'Demande envoyée. Un administrateur doit approuver ton compte.'};
+$('login').onclick=async()=>{
+ const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});
+ $('authmsg').textContent=error?.message||'';
+};
+$('barmanlogin').onclick=async()=>{
+ $('authmsg').textContent='Connexion…';
+ const last_name=$('barmanlast').value.trim(), first_name=$('barmanfirst').value.trim(), matricule=$('barmanmat').value.trim();
+ if(!last_name||!first_name||!matricule){$('authmsg').textContent='Renseigne les trois champs.';return}
+ const {data,error}=await sb.auth.signInAnonymously();
+ if(error){$('authmsg').textContent='Connexion anonyme indisponible. Vérifie le réglage Supabase Auth.';return}
+ const {data:result,error:fnError}=await sb.functions.invoke('barman-access',{body:{action:'login',last_name,first_name,matricule}});
+ if(fnError||!result?.profile){$('authmsg').textContent=result?.error||fnError?.message||'Identifiants non reconnus.';await sb.auth.signOut();return}
+ await enterProfile(result.profile);
+};
 $('logout').onclick=()=>sb.auth.signOut();
-async function enter(u){user=u;let {data:p,error}=await sb.from('profiles').select('*').eq('id',u.id).single();if(error||!p){msg("Profil introuvable. Vérifie le script SQL Supabase.",true);return}profile=p;if(!p.approved){await sb.auth.signOut();$('authmsg').textContent='Compte en attente de validation par un administrateur.';return}
- $('userlabel').textContent=p.full_name;$('rolelabel').textContent=p.role==='admin'?'Administrateur':'Barman';$('who').textContent=p.full_name;show('auth',false);show('app');show('admintab',p.role==='admin');await refresh();activate('saisir')}
+async function enterProfile(p){
+ profile=p; user={id:p.id}; $('userlabel').textContent=p.full_name;
+ $('rolelabel').textContent=p.role==='admin'?'Administrateur':'Barman';
+ $('who').textContent=p.full_name; show('auth',false);show('app');show('admintab',p.role==='admin');
+ await refresh();activate('saisir');
+}
+async function enter(u){
+ let {data:p,error}=await sb.from('profiles').select('*').eq('id',u.id).single();
+ if(error||!p){msg("Profil introuvable. Vérifie le script SQL Supabase.",true);return}
+ if(!p.approved){await sb.auth.signOut();$('authmsg').textContent='Compte en attente de validation.';return}
+ await enterProfile(p);
+}
 async function refresh(){await Promise.all([loadProducts(),loadSales(),loadSlate()]);renderCatalog();renderRecap();renderSales();renderSlate();if(profile.role==='admin')renderAdmin()}
 async function loadProducts(){let {data,error}=await sb.from('products').select('*').eq('active',true).order('category').order('name');if(error)msg(error.message,true);else products=data||[]}
 async function loadSales(){let q=sb.from('sales').select('*,sale_items(*)').order('created_at',{ascending:false});if(profile.role!=='admin')q=q.eq('bartender_id',user.id);let {data,error}=await q;if(error)msg(error.message,true);else sales=data||[]}
@@ -72,7 +102,14 @@ async function slateMove(direction){let amount=Number($('slateamount').value);if
 $('slateadd').onclick=()=>slateMove('add');$('slatepay').onclick=()=>slateMove('pay');
 document.querySelectorAll('[data-admin]').forEach(b=>b.onclick=()=>{adminView=b.dataset.admin;renderAdmin()});
 async function renderAdmin(){if(!profile||profile.role!=='admin')return;let root=$('admincontent');if(adminView==='dashboard'){root.innerHTML=`<div class="panel"><h2>Vue générale</h2><div class="price">${money(sales.reduce((a,s)=>a+Number(s.total),0))}</div><div class="muted">${sales.length} ventes · ${products.length} produits</div></div>`}
-if(adminView==='requests'||adminView==='staff'){let {data:people}=await sb.from('profiles').select('*').order('created_at',{ascending:false});let list=(people||[]).filter(p=>adminView==='requests'?!p.approved:true);root.innerHTML='<h2>'+(adminView==='requests'?'Demandes en attente':'Personnel')+'</h2>'+list.map(p=>`<div class="panel"><b>${escapeHtml(p.full_name)}</b><div class="muted">${escapeHtml(p.email||'')}</div><div class="row"><span>${p.role} · ${p.approved?'Actif':'En attente'}</span>${adminView==='requests'?`<button class="success" data-approve="${p.id}">Valider</button>`:`<select data-role="${p.id}"><option value="bartender" ${p.role==='bartender'?'selected':''}>Barman</option><option value="admin" ${p.role==='admin'?'selected':''}>Admin</option></select>`}</div></div>`).join('')||'<p class="muted">Aucun résultat.</p>';root.querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{let {error}=await sb.from('profiles').update({approved:true}).eq('id',b.dataset.approve);if(error)msg(error.message,true);else renderAdmin()});root.querySelectorAll('[data-role]').forEach(b=>b.onchange=async()=>{let {error}=await sb.from('profiles').update({role:b.value}).eq('id',b.dataset.role);if(error)msg(error.message,true);else msg('Rôle modifié.')})}
+if(adminView==='requests'||adminView==='staff'){let {data:people}=await sb.from('profiles').select('*').order('created_at',{ascending:false});let list=(people||[]).filter(p=>adminView==='requests'?!p.approved:true);root.innerHTML=(adminView==='staff'?`<h2>Ajouter un barman</h2><div class="panel"><div class="field"><label>Nom</label><input id="stafflast"></div><div class="field"><label>Prénom</label><input id="stafffirst"></div><div class="field"><label>Matricule</label><input id="staffmat"></div><button class="gold" id="createstaff">Créer le compte barman</button></div>`:'')+'<h2>'+(adminView==='requests'?'Demandes en attente':'Personnel')+'</h2>'+list.map(p=>`<div class="panel"><b>${escapeHtml(p.full_name)}</b><div class="muted">${escapeHtml(p.email||'')}</div><div class="row"><span>${p.role} · ${p.approved?'Actif':'En attente'}</span>${adminView==='requests'?`<button class="success" data-approve="${p.id}">Valider</button>`:`<select data-role="${p.id}"><option value="bartender" ${p.role==='bartender'?'selected':''}>Barman</option><option value="admin" ${p.role==='admin'?'selected':''}>Admin</option></select>`}</div></div>`).join('')||'<p class="muted">Aucun résultat.</p>';if(adminView==='staff'){root.querySelector('#createstaff').onclick=async()=>{
+ let last_name=root.querySelector('#stafflast').value.trim(), first_name=root.querySelector('#stafffirst').value.trim(), matricule=root.querySelector('#staffmat').value.trim();
+ if(!last_name||!first_name||!matricule){msg('Complète les trois champs.',true);return}
+ let {data,error}=await sb.functions.invoke('barman-access',{body:{action:'create_bartender',last_name,first_name,matricule}});
+ if(error||data?.error){msg(data?.error||error.message,true);return}
+ msg('Compte barman créé. Communique son nom, son prénom et son matricule.');renderAdmin();
+}}
+root.querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{let {error}=await sb.from('profiles').update({approved:true}).eq('id',b.dataset.approve);if(error)msg(error.message,true);else renderAdmin()});root.querySelectorAll('[data-role]').forEach(b=>b.onchange=async()=>{let {error}=await sb.from('profiles').update({role:b.value}).eq('id',b.dataset.role);if(error)msg(error.message,true);else msg('Rôle modifié.')})}
 if(adminView==='products'){root.innerHTML=`<h2>Carte du bar</h2><div class="field"><label>Nom</label><input id="pn"></div><div class="field"><label>Type de boisson / produit</label><input id="pt"></div><div class="field"><label>Catégorie</label><input id="pc" placeholder="Cocktails, Softs, Bières..."></div><div class="field"><label>Prix ($)</label><input id="pp" type="number" min="0"></div><button class="gold" id="addp">Ajouter le produit</button><div id="plist"></div>`;root.querySelector('#addp').onclick=async()=>{let v={name:root.querySelector('#pn').value,type:root.querySelector('#pt').value,category:root.querySelector('#pc').value,price:Number(root.querySelector('#pp').value)};if(!v.name||!v.type||!v.category||v.price<0)return msg('Complète les champs.',true);let {error}=await sb.from('products').insert(v);if(error)msg(error.message,true);else{await loadProducts();renderCatalog();renderAdmin()}};root.querySelector('#plist').innerHTML=products.map(p=>`<div class="listitem"><div class="row"><b>${escapeHtml(p.name)}</b><b>${money(p.price)}</b></div><div class="muted">${escapeHtml(p.type)} · ${escapeHtml(p.category)}</div><button class="outline" data-edit="${p.id}">Modifier</button> <button class="danger" data-delete="${p.id}">Désactiver</button></div>`).join('');root.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{let {error}=await sb.from('products').update({active:false}).eq('id',b.dataset.delete);if(error)msg(error.message,true);else{await loadProducts();renderCatalog();renderAdmin()}});root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=async()=>{let p=products.find(x=>x.id===Number(b.dataset.edit));let name=prompt('Nom',p.name),type=prompt('Type',p.type),category=prompt('Catégorie',p.category),price=prompt('Prix',p.price);if(name===null)return;let {error}=await sb.from('products').update({name,type,category,price:Number(price)}).eq('id',p.id);if(error)msg(error.message,true);else{await loadProducts();renderCatalog();renderAdmin()}})}}
 boot();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});

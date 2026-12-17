@@ -1,34 +1,30 @@
-# BAR MANAGER — prêt à publier
+# BAR MANAGER
 
-Cette version est une application web responsive avec mode installable (PWA), authentification Supabase, demandes d'inscription à valider, profils barman/admin, ventes partagées, produits et ardoise.
+Application de gestion des ventes du bar, déployée sur GitHub Pages.
 
-## Publication en ligne (sans coder)
+## Connexion
+- Barmans : Nom + Prénom + Matricule (sans e-mail ni mot de passe).
+- Administrateur : conserve son e-mail et son mot de passe Supabase.
+- Les barmans voient leurs propres ventes ; l'administrateur voit l'ensemble.
 
-1. Crée un projet sur https://supabase.com
-2. Dans Supabase → SQL Editor, exécute tout le fichier `supabase/schema.sql`.
-3. Dans Authentication → URL Configuration, ajoute l'URL de ton site une fois publiée.
-4. Dans Project Settings → API, copie Project URL et la clé `anon`/publishable.
-5. Ouvre `index.html` après avoir renseigné ces deux valeurs dans le panneau de configuration. Pour un lien public, publie le dossier sur un hébergeur statique HTTPS comme Netlify ou Cloudflare Pages.
-6. Inscris-toi avec ton adresse personnelle. Puis dans SQL Editor, exécute :
-   `update public.profiles set role='admin', approved=true where email='TON-EMAIL';`
-7. Les autres personnes peuvent alors ouvrir le lien, créer un compte et attendre ton approbation.
+## Configuration à effectuer une seule fois
 
-## Déploiement Netlify
+1. Dans Supabase > Authentication > Sign In / Providers, active **Anonymous sign-ins**.
+2. Dans Supabase > SQL Editor, exécute `supabase/migration_barman_login.sql`.
+3. Déploie la fonction Edge `barman-access` depuis le dossier `supabase/functions/barman-access`.
+   - Avec Supabase CLI : `supabase functions deploy barman-access`
+   - Vérifie que les secrets standards `SUPABASE_URL`, `SUPABASE_ANON_KEY` et `SUPABASE_SERVICE_ROLE_KEY` sont configurés côté Edge Function. Supabase les fournit normalement automatiquement ; si besoin, configure le secret service role dans les secrets du projet.
+   - **La clé service_role ne doit jamais être ajoutée dans index.html ni publiée sur GitHub.**
+4. Dans GitHub, remplace les fichiers du dépôt par ceux de cette archive et active/attends GitHub Pages.
 
-- Décompresse le ZIP.
-- Glisse-dépose le dossier contenant `index.html`, `manifest.webmanifest` et `sw.js` dans Netlify Drop (https://app.netlify.com/drop).
-- Ajoute l'URL du site dans Supabase → Authentication → URL Configuration.
-- Ouvre ton URL, renseigne l'URL Supabase et la clé publique.
-- Partage cette URL avec tes barmans.
+## Ajouter un barman
+Depuis Administration > Personnel, l'administrateur saisit Nom, Prénom et Matricule. Le compte est immédiatement actif. Il communique ces trois informations au barman.
 
-## Sécurité
+## Clés intégrées au site
+L'URL Supabase et la clé `sb_publishable_...` sont intégrées dans `index.html`. Cette clé est publique par conception. Ne jamais intégrer une clé `service_role` ou une clé secrète.
 
-- N'utilise jamais la clé `service_role` dans le navigateur. Seule la clé publique anon/publishable est prévue.
-- Les règles RLS du schéma limitent les ventes aux ventes du barman connecté et réservent l'administration aux admins.
-- Les demandes sont créées avec `approved=false`.
-- Vérifie les politiques RLS avant usage en production et active la confirmation d'adresse email.
-- Cette première livraison est un socle fonctionnel. Pour une exploitation commerciale, il faut compléter notamment les rapports avancés, l'édition sécurisée des ventes, la gestion fine des permissions d'ardoise et des tests de charge.
-
-## Limites de cette livraison
-
-Le lien public n'est pas encore créé : il faut publier le dossier sur un hébergeur et connecter ton propre projet Supabase. Le site ne conserve pas les données dans le navigateur : elles sont partagées via Supabase.
+## Important
+- Le matricule n'est pas un secret fort : une personne qui le connaît peut se faire passer pour le barman. Utilise des matricules non évidents et limite leur diffusion.
+- Une limitation des tentatives est appliquée par adresse IP dans la fonction Edge.
+- Les anciens profils barman créés avec e-mail/mot de passe ne possèdent pas automatiquement de matricule. Il faudra leur attribuer un matricule/hash depuis une procédure d'administration ou créer de nouveaux comptes barman avec le nouvel écran.
+- Fais une sauvegarde de la base avant toute migration. La migration ne supprime pas les ventes ni les produits, mais elle modifie les règles d'accès.
